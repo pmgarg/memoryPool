@@ -1,0 +1,20 @@
+x86_64-release ['build/x86_64/libstrata.a']
+   text	   data	    bss	    dec	    hex	filename
+   1590	    624	3777088	3779302	 39aae6	pool.o (ex ../scratch/v1-x86_64-release/build/x86_64/libstrata.a)
+C pool OK
+C++ PMR OK
+x86_64-debug ['build/x86_64/libstrata.a', 'build/x86_64/libstrata_probe.so']
+   text	   data	    bss	    dec	    hex	filename
+   3399	  74448	3829312	3907159	 3b9e57	pool.o (ex ../scratch/v1-x86_64-debug/build/x86_64/libstrata.a)
+C pool OK
+C++ PMR OK
+aarch64-release ['build/aarch64/libstrata.a']
+   text	   data	    bss	    dec	    hex	filename
+   1636	    672	3777088	3779396	 39ab44	pool.o (ex ../scratch/v1-aarch64-release/build/aarch64/libstrata.a)
+C pool OK
+C++ PMR OK
+aarch64-debug ['build/aarch64/libstrata.a', 'build/aarch64/libstrata_probe.so']
+   text	   data	    bss	    dec	    hex	filename
+   3800	  74496	3829312	3907608	 3ba018	pool.o (ex ../scratch/v1-aarch64-debug/build/aarch64/libstrata.a)
+C pool OK
+C++ PMR OK

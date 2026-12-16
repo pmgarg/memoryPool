@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata · Memory & CPU</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
+</head><body>
+<header><div class="wrap top"><div class="brand"><img src="/favicon.svg" width="32" alt="">Strata</div>
+<nav><button id="monitor" class="selected" data-icon="activity">Live monitor</button><button id="designer" data-icon="layers">Pool designer</button><button id="advisor" data-icon="bars">Advisor</button></nav>
+<div class="push toolbar"><button class="plain" id="guide" data-icon="book">Integration guide</button><button id="generate" class="solid" data-icon="download">Generate SDK</button></div>
+</div></header>
+<main class="wrap">
+<section id="live">
+<div class="heading"><div><h1>Live monitor</h1><div id="status"></div></div>
+<div class="toolbar"><button id="pause"></button><button id="add" class="purple" data-icon="plus">Add process</button></div></div>
+<div id="summary"></div>
+<article id="processes">
+<div class="bar"><h2>Processes <span id="count"></span></h2><div class="push search"><span data-icon="search"></span><input type="search" id="filter" placeholder="Filter processes" aria-label="Filter processes"></div></div>
+<div class="scroll"><table id="ptable"><thead><tr><th>Process</th><th>Endpoint</th><th>PID</th><th>CPU</th><th>RSS</th><th>Pool usage</th><th>Heap alloc/s</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</article>
+<article id="detail"><div id="detailbar" class="bar"></div><div id="tabs"></div><div id="content"></div></article>
+</section>
+<section id="design" hidden>
+<div class="heading"><div><h1>Pool designer</h1><p>Configure static storage and choose what ships with your library.</p></div>
+<div class="toolbar"><input type="file" accept=".json" hidden id="profileFile"><button id="loadProfile">Import JSON</button><button id="saveFile">Export JSON</button><button id="reset" data-icon="undo">Defaults</button><button id="save" class="purple" data-icon="save">Save profile</button></div></div>
+<div class="designGrid">
+<div><article><div class="bar"><h2>Memory classes</h2><button id="newclass" class="push" data-icon="plus">Add class</button></div>
+<div class="scroll"><table class="classes"><thead><tr><th>Block size (B)</th><th>Block count</th><th>Capacity</th><th></th></tr></thead><tbody id="editor"></tbody></table></div>
+<div class="pad" id="budget"></div></article>
+<article class="pad"><h2>Build target</h2><div class="pair"><label>Architecture<select id="target"><option value="x86_64">x86-64 · Linux</option><option value="aarch64">AArch64 · Linux</option></select></label><label>Block alignment<select id="alignment"><option>64</option><option>128</option><option>256</option></select></label></div><p>Sizes must be unique multiples of alignment. Allocation uses the smallest fitting class and fails when that class is full.</p></article></div>
+<div><article><div class="bar"><h2>Included features</h2><button id="release" class="push">Pool only</button></div><div id="features"></div>
+<label class="pad" id="historyLabel">Recent releases per class<select id="history"><option>16</option><option>64</option><option>128</option><option>256</option></select></label>
+<div class="pair pad" id="network"><label>Bind IPv4<input id="bind"></label><label>Port<input type="number" id="port"></label></div></article>
+<article class="pad"><h2>SDK contents</h2><div id="package"></div><button class="solid wide" id="export" data-icon="download">Generate SDK</button></article></div>
+</div></section>
+<section id="analysis" hidden>
+<div class="heading"><div><h1>Performance advisor</h1><p>Ask about one running process. Review the measurements behind each suggestion.</p></div>
+<span class="chip">Read-only analysis</span></div>
+<div class="advisorGrid">
+<article class="pad">
+<form id="analyze">
+<h2>Analysis settings</h2>
+<label>Process<select id="subject"></select></label>
+<label>Provider<select id="provider">
+<option value="rules">Built-in checks · No model</option>
+<option value="local">Offline Qwen · Local model pack</option>
+<option value="ollama">Ollama · Local</option>
+<option value="claude">Claude CLI</option>
+<option value="anthropic">Anthropic API</option>
+<option value="openai">OpenAI API</option>
+<option value="compatible">OpenAI-compatible API</option>
+</select></label>
+<label id="urlLabel">Base URL<input type="url" id="url" placeholder="https://host.example/v1"></label>
+<label id="modelLabel">Model name<input id="model" maxlength="150" placeholder="Model identifier"></label>
+<label id="keyLabel">API key<input type="password" autocomplete="off" id="secret"></label>
+<p id="providerHint"></p>
+<label>Question<textarea id="question" maxlength="500" rows="3" required>How can I reduce heap allocations?</textarea></label>
+<div class="suggest"><button type="button" data-ask="Which pool class needs more capacity?">Pool sizing</button><button type="button" data-ask="How busy is the CPU?">CPU load</button><button type="button" data-ask="Are long-lived blocks leaking?">Leak review</button><button type="button" data-ask="How can I reduce heap allocations?">Heap calls</button></div>
+<label id="consentLabel"><input type="checkbox" id="consent"> Send this question and a diagnostic summary to the selected service. Usage charges may apply.</label>
+<button id="ask" class="purple wide">Analyze process</button>
+<p class="error" role="alert" id="analysisError"></p>
+</form></article>
+<div id="analysisReport" aria-live="polite"></div>
+</div>
+</section>
+<footer><div><a href="/manual.pdf" download="Strata-User-Manual.pdf">User manual</a> &nbsp; / &nbsp; <a href="/design.pdf" download="Strata-Engineering-Design.pdf">Engineering design</a></div> <span>Strata 1.0.0</span></footer>
+</main>
+<dialog id="modal"><div id="dialogBody"></div></dialog><div role="status" id="toast" hidden></div>
+<script src="/app.js"></script></body></html>

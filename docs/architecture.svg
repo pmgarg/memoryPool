@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="876" height="350" preserveAspectRatio="xMinYMin meet" viewBox="0 0 876 350" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Strata architecture</title>
+	<desc>Static pool and optional process probe with a remote operator portal</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="876" height="350"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-350)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="1" y="1" width="874" height="348" rx="10" ry="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="2" y="3" width="262" height="344" rx="10" ry="10" style="stroke: rgb(83%,86%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,98%); fill-rule: evenodd;"/>
+			<text x="20" y="320" style="font-weight: bold; font-family: Arial, sans-serif; font-size: 12px;fill: rgb(32%,26%,86%); stroke:none;" transform="translate(0,640) scale(1,-1)">OPERATOR WORKSTATION</text>
+			<rect x="19" y="220" width="228" height="82" rx="10" ry="10" style="stroke: rgb(83%,86%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="33" y="278" style="font-weight: bold; font-family: Arial, sans-serif; font-size: 16px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,556) scale(1,-1)">Pool designer</text>
+			<text x="33" y="255" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,510) scale(1,-1)">Classes, alignment, features</text>
+			<text x="33" y="236" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,472) scale(1,-1)">Build for x86-64 or AArch64</text>
+			<rect x="19" y="30" width="228" height="113" rx="10" ry="10" style="stroke: rgb(83%,86%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="33" y="117" style="font-weight: bold; font-family: Arial, sans-serif; font-size: 16px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,234) scale(1,-1)">Live monitor</text>
+			<text x="33" y="94" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,188) scale(1,-1)">Poll each process every second</text>
+			<text x="33" y="73" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,146) scale(1,-1)">Direct IP or SSH jump host</text>
+			<text x="33" y="52" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,104) scale(1,-1)">Trace export on demand</text>
+			<rect x="386" y="3" width="488" height="344" rx="10" ry="10" style="stroke: rgb(83%,86%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,98%); fill-rule: evenodd;"/>
+			<text x="405" y="320" style="font-weight: bold; font-family: Arial, sans-serif; font-size: 12px;fill: rgb(32%,26%,86%); stroke:none;" transform="translate(0,640) scale(1,-1)">LINUX BOARD   /   ONE INSTANCE PER PROCESS</text>
+			<rect x="404" y="220" width="211" height="82" rx="10" ry="10" style="stroke: rgb(83%,86%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="418" y="278" style="font-weight: bold; font-family: Arial, sans-serif; font-size: 16px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,556) scale(1,-1)">Application code</text>
+			<text x="418" y="255" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,510) scale(1,-1)">C allocation API</text>
+			<text x="418" y="236" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,472) scale(1,-1)">C++17 PMR containers</text>
+			<rect x="650" y="220" width="204" height="82" rx="10" ry="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,92%,100%); fill-rule: evenodd;"/>
+			<text x="664" y="278" style="font-weight: bold; font-family: Arial, sans-serif; font-size: 16px;fill: rgb(32%,26%,86%); stroke:none;" transform="translate(0,556) scale(1,-1)">Static pool</text>
+			<text x="664" y="255" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,510) scale(1,-1)">Per-class free lists</text>
+			<text x="664" y="236" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,472) scale(1,-1)">Optional ID and tag</text>
+			<path d="M 615,261 L 650,261 Z" style="stroke: rgb(32%,26%,86%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="650 261, 643 265, 643 257" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,26%,86%); fill-rule: evenodd;"/>
+			<path d="M 247,261 L 404,261 Z" style="stroke: rgb(32%,26%,86%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="404 261, 397 265, 397 257" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,26%,86%); fill-rule: evenodd;"/>
+			<text x="282" y="274" style="font-weight: bold; font-family: Arial, sans-serif; font-size: 12px;fill: rgb(32%,26%,86%); stroke:none;" transform="translate(0,548) scale(1,-1)">SDK + config</text>
+			<rect x="404" y="30" width="450" height="113" rx="10" ry="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,96%,95%); fill-rule: evenodd;"/>
+			<text x="419" y="117" style="font-weight: bold; font-family: Arial, sans-serif; font-size: 16px;fill: rgb(0%,49%,47%); stroke:none;" transform="translate(0,234) scale(1,-1)">Optional profiling library</text>
+			<text x="419" y="93" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,186) scale(1,-1)">Process and thread CPU     /     Heap calls and memory</text>
+			<text x="419" y="71" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,142) scale(1,-1)">Class counters and outstanding allocations</text>
+			<text x="419" y="50" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(8%,13%,23%); stroke:none;" transform="translate(0,100) scale(1,-1)">Read-only HTTP endpoint or JSON logs</text>
+			<path d="M 510,220 L 510,143 Z" style="stroke: rgb(0%,49%,47%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="510 143, 514 150, 506 150" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,49%,47%); fill-rule: evenodd;"/>
+			<path d="M 753,220 L 753,143 Z" style="stroke: rgb(0%,49%,47%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="753 143, 757 150, 749 150" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,49%,47%); fill-rule: evenodd;"/>
+			<text x="520" y="175" style="font-weight: bold; font-family: Arial, sans-serif; font-size: 12px;fill: rgb(0%,49%,47%); stroke:none;" transform="translate(0,350) scale(1,-1)">Linux /proc + hooks</text>
+			<text x="763" y="175" style="font-weight: bold; font-family: Arial, sans-serif; font-size: 12px;fill: rgb(0%,49%,47%); stroke:none;" transform="translate(0,350) scale(1,-1)">Pool API</text>
+			<path d="M 404,87 L 247,87 Z" style="stroke: rgb(0%,49%,47%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="247 87, 254 83, 254 91" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,49%,47%); fill-rule: evenodd;"/>
+			<text x="280" y="99" style="font-weight: bold; font-family: Arial, sans-serif; font-size: 12px;fill: rgb(0%,49%,47%); stroke:none;" transform="translate(0,198) scale(1,-1)">Snapshots</text>
+			<text x="281" y="66" style="font-family: Arial, sans-serif; font-size: 11px;fill: rgb(32%,38%,47%); stroke:none;" transform="translate(0,132) scale(1,-1)">9411 to 9414</text>
+		</g>
+	</g>
+</svg>

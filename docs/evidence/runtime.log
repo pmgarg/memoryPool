@@ -1,0 +1,40 @@
+build/x86_64/test
+build/x86_64/noheap
+build/x86_64/ownership
+make: Nothing to be done for 'demo'.
+No intercepted malloc/free/new/delete/calloc/realloc calls during 10000 PMR + C cycles
+Exhaustion, trace, PMR and 120000 concurrent cycles OK
+build/x86_64/example-c
+100000 randomized operations, history wrap, EBUSY, PMR ownership OK
+build/x86_64/noexceptions
+C pool OK
+build/x86_64/example-cpp
+C++ PMR OK
+C++ PMR OK
+! nm -u build/x86_64/libstrata.a | grep -E ' (malloc|calloc|realloc|free|mmap|aligned_alloc)$'
+Process 26.36 worker 25.95 rates {'malloc': 809.5, 'free': 809.5, 'new': 809.5, 'delete': 809.5, 'calloc': 0.0, 'realloc': 0.0}
+Provider contracts, consent, redaction, HTTP 401, malformed inputs, stale probe and PID reuse passed
+OpenSSH ProxyJump through two isolated test SSH nodes to live probe OK
+qemu-aarch64 -L /workspace/scratch/arm/usr/aarch64-linux-gnu build/aarch64/test
+qemu-aarch64 -L /workspace/scratch/arm/usr/aarch64-linux-gnu build/aarch64/noheap
+qemu-aarch64 -L /workspace/scratch/arm/usr/aarch64-linux-gnu build/aarch64/ownership
+No intercepted malloc/free/new/delete/calloc/realloc calls during 10000 PMR + C cycles
+100000 randomized operations, history wrap, EBUSY, PMR ownership OK
+qemu-aarch64 -L /workspace/scratch/arm/usr/aarch64-linux-gnu build/aarch64/noexceptions
+C++ PMR OK
+Exhaustion, trace, PMR and 120000 concurrent cycles OK
+qemu-aarch64 -L /workspace/scratch/arm/usr/aarch64-linux-gnu build/aarch64/example-c
+C pool OK
+qemu-aarch64 -L /workspace/scratch/arm/usr/aarch64-linux-gnu build/aarch64/example-cpp
+C++ PMR OK
+! nm -u build/aarch64/libstrata.a | grep -E ' (malloc|calloc|realloc|free|mmap|aligned_alloc)$'
+Process 25.88 worker 24.96 rates {'malloc': 809.8, 'free': 809.8, 'new': 809.8, 'delete': 809.8, 'calloc': 0.0, 'realloc': 0.0}
+OK release
+OK trace
+OK cpu live
+OK memory live
+OK cpu memory
+OK pool live
+OK pool trace live
+OK trace pool cpu memory live
+60 docs/evidence/matrix.log

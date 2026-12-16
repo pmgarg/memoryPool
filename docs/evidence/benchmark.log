@@ -1,0 +1,8 @@
+g++ -std=c++17 -O2 -Wall -Wextra -pthread -Iinclude  tests/benchmark.cpp build/x86_64/libstrata.a -o build/x86_64/benchmark
+build/x86_64/benchmark
+operation,p50_ns,p99_ns,p999_ns,max_ns
+clock baseline,20,31,31,105545
+acquire+release 4096,120,131,230,91414
+try acquire+release 4096,100,131,230,51957
+empty class oldest,30,41,41,18977
+12 oldest,51,70,80,85386

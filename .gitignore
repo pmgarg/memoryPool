@@ -1,0 +1,6 @@
+build/
+__pycache__/
+*.zip
+local-ai/
+
+!SDKs/*.zip

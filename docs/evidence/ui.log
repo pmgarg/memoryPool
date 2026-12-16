@@ -1,0 +1,5 @@
+/ 200
+/manual.pdf 200
+/design.pdf 200
+Live pages, trace download, add/remove, profile persistence, x86 release and ARM probe downloads, viewport checks OK
+Offline Qwen, read-only report, consent, key handling, profile import and responsive views passed
