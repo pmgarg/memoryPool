@@ -1,0 +1,75 @@
+1
+00:00:00,750 --> 00:00:04,070
+When a new frame arrives,
+will there be a buffer ready for it?
+
+2
+00:00:04,070 --> 00:00:05,862
+Let's use Strata to find out.
+
+3
+00:00:06,750 --> 00:00:11,437
+We'll follow a Linux application
+that needs 97 buffers at once.
+
+4
+00:00:11,437 --> 00:00:14,145
+Its current pool has room for 96.
+
+5
+00:00:15,042 --> 00:00:18,725
+Strata shows memory
+and CPU use for each process.
+
+6
+00:00:18,725 --> 00:00:21,711
+You can inspect individual
+threads and buffers.
+
+7
+00:00:22,625 --> 00:00:24,448
+Look at the four-kilobyte row.
+
+8
+00:00:24,448 --> 00:00:28,185
+All 96 blocks are in use,
+and the miss counter reads one.
+
+9
+00:00:29,042 --> 00:00:33,434
+The offline AI advisor
+suggests testing 120 blocks.
+
+10
+00:00:33,434 --> 00:00:37,418
+Your team decides how much
+extra room to leave for bursts.
+
+11
+00:00:38,292 --> 00:00:42,002
+In Pool designer,
+we'll set the count to 128,
+
+12
+00:00:42,002 --> 00:00:44,833
+then rebuild the program
+with the new library.
+
+13
+00:00:45,708 --> 00:00:49,026
+This time, the same 97 requests all fit,
+
+14
+00:00:49,026 --> 00:00:52,442
+with 31 blocks still available
+and zero misses.
+
+15
+00:00:53,292 --> 00:00:56,479
+That's Strata.
+Measure the workload, size the pool,
+
+16
+00:00:56,479 --> 00:00:58,382
+and check the result before you ship.
+

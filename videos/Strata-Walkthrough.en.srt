@@ -1,0 +1,474 @@
+1
+00:00:00,958 --> 00:00:04,279
+When a new frame arrives,
+will there be a buffer ready for it?
+
+2
+00:00:04,279 --> 00:00:06,070
+Let's use Strata to find out.
+
+3
+00:00:06,417 --> 00:00:11,103
+We'll follow a Linux application
+that needs 97 buffers at once.
+
+4
+00:00:11,103 --> 00:00:13,811
+Its current pool has room for 96.
+
+5
+00:00:14,167 --> 00:00:17,052
+We'll find the missed request,
+change the design,
+
+6
+00:00:17,052 --> 00:00:18,703
+and run the same test again.
+
+7
+00:00:19,417 --> 00:00:23,047
+Here are four Linux processes
+running sample workloads.
+
+8
+00:00:23,047 --> 00:00:25,382
+The dashboard refreshes every second.
+
+9
+00:00:25,750 --> 00:00:30,229
+The cards at the top show how much
+processor time and memory they're using,
+
+10
+00:00:30,229 --> 00:00:32,867
+and how often they ask
+the heap for more space.
+
+11
+00:00:33,208 --> 00:00:35,688
+Let's select the FFT engine.
+
+12
+00:00:35,688 --> 00:00:38,982
+Now the panel below the table
+follows just this process.
+
+13
+00:00:39,333 --> 00:00:42,293
+The purple bars show how
+many blocks are in use.
+
+14
+00:00:42,293 --> 00:00:45,597
+Each little gray marker shows
+the busiest point so far.
+
+15
+00:00:45,958 --> 00:00:50,106
+Open Threads to see which worker
+is using the most CPU time.
+
+16
+00:00:50,106 --> 00:00:53,417
+A hundred percent means
+one fully occupied core.
+
+17
+00:00:53,792 --> 00:00:56,318
+Under Memory,
+the resident set tells us how
+
+18
+00:00:56,318 --> 00:00:58,989
+much of the process is in physical memory.
+
+19
+00:00:59,333 --> 00:01:02,985
+The heap estimate and static
+data answer different questions.
+
+20
+00:01:02,985 --> 00:01:06,003
+These figures overlap,
+so don't add them together.
+
+21
+00:01:06,375 --> 00:01:09,489
+On the right,
+we can see calls to malloc and free,
+
+22
+00:01:09,489 --> 00:01:12,362
+and C++ new and delete, every second.
+
+23
+00:01:12,708 --> 00:01:15,064
+Even if memory usage looks steady,
+
+24
+00:01:15,064 --> 00:01:18,140
+a lot of allocating
+and freeing can still be going on.
+
+25
+00:01:18,875 --> 00:01:21,522
+Think of a memory pool as a set of trays.
+
+26
+00:01:21,522 --> 00:01:25,118
+Each tray holds blocks of one size,
+ready to reuse.
+
+27
+00:01:25,458 --> 00:01:28,006
+Our frame needs 3,500 bytes.
+
+28
+00:01:28,006 --> 00:01:33,685
+Strata chooses the smallest block
+that fits, which is 4,096 bytes.
+
+29
+00:01:34,042 --> 00:01:38,081
+When the application returns that block,
+another frame can use it.
+
+30
+00:01:38,081 --> 00:01:40,924
+Larger blocks stay available
+for other jobs.
+
+31
+00:01:41,292 --> 00:01:44,342
+If the tray is full,
+Strata reports the failure.
+
+32
+00:01:44,342 --> 00:01:46,361
+It won't silently switch to the heap.
+
+33
+00:01:47,083 --> 00:01:49,130
+Let's connect our frame recorder.
+
+34
+00:01:49,130 --> 00:01:53,134
+Each process has its own address
+and port in the monitoring setup.
+
+35
+00:01:53,500 --> 00:01:57,116
+The probe reads its settings
+from a configuration file.
+
+36
+00:01:57,116 --> 00:02:00,788
+Here we're using a local
+connection on port 9415.
+
+37
+00:02:01,167 --> 00:02:06,447
+For a remote board, an approved SSH
+jump server can forward the connection.
+
+38
+00:02:06,447 --> 00:02:09,287
+Your SSH keys stay on the workstation.
+
+39
+00:02:09,625 --> 00:02:13,884
+Choose Add process. The recorder now
+appears alongside the other four.
+
+40
+00:02:14,625 --> 00:02:16,448
+Look at the four-kilobyte row.
+
+41
+00:02:16,448 --> 00:02:20,185
+All 96 blocks are in use,
+and the miss counter reads one.
+
+42
+00:02:20,542 --> 00:02:22,638
+That last frame couldn't get a buffer.
+
+43
+00:02:22,638 --> 00:02:25,227
+There was still plenty
+of memory in other classes.
+
+44
+00:02:25,583 --> 00:02:29,159
+Before adding more space,
+let's check who is holding those blocks.
+
+45
+00:02:29,500 --> 00:02:32,309
+In Allocation trace, each block has an ID,
+
+46
+00:02:32,309 --> 00:02:34,996
+an owner tag, a size, and a timestamp.
+
+47
+00:02:35,375 --> 00:02:39,278
+Pause freezes the display.
+The application keeps running.
+
+48
+00:02:39,278 --> 00:02:43,516
+Export the records to review all
+active blocks and the recent returns.
+
+49
+00:02:43,875 --> 00:02:46,613
+A long lifetime alone
+doesn't prove a leak.
+
+50
+00:02:46,613 --> 00:02:50,480
+Drain the queues, then check
+which IDs are still outstanding.
+
+51
+00:02:51,208 --> 00:02:55,360
+Now let's ask the advisor which
+pool class needs more capacity.
+
+52
+00:02:55,708 --> 00:02:59,860
+I'll use the offline model,
+so this analysis stays on the workstation.
+
+53
+00:03:00,208 --> 00:03:04,744
+The model chooses a diagnostic.
+Strata calculates the measurements,
+
+54
+00:03:04,744 --> 00:03:07,304
+then the model selects
+a suggested next step.
+
+55
+00:03:07,667 --> 00:03:10,728
+The advisor suggests testing 120 blocks.
+
+56
+00:03:10,728 --> 00:03:15,701
+We can download the report to share
+the reasoning. No settings have changed.
+
+57
+00:03:16,042 --> 00:03:19,522
+You can also use local Ollama,
+the Claude command line,
+
+58
+00:03:19,522 --> 00:03:23,180
+Anthropic, OpenAI,
+or a compatible service.
+
+59
+00:03:23,542 --> 00:03:28,037
+For a custom service, enter the approved
+address, model name, and key.
+
+60
+00:03:28,037 --> 00:03:30,744
+Confirm before sending
+a question and summary.
+
+61
+00:03:31,083 --> 00:03:35,214
+If you prefer to work without a model,
+the built-in checks are available too.
+
+62
+00:03:35,958 --> 00:03:40,071
+Here's Pool designer.
+I'll allow a little extra room
+
+63
+00:03:40,071 --> 00:03:44,036
+for bursts and raise the block
+count from 96 to 128.
+
+64
+00:03:44,375 --> 00:03:48,312
+That's 32 extra blocks.
+At four kilobytes each,
+
+65
+00:03:48,312 --> 00:03:52,708
+the change costs 128 kilobytes
+of additional buffer space.
+
+66
+00:03:53,083 --> 00:03:56,391
+You can add or remove classes,
+adjust alignment,
+
+67
+00:03:56,391 --> 00:03:59,006
+and choose how many
+recent returns to keep.
+
+68
+00:03:59,375 --> 00:04:01,474
+Save the profile in this browser,
+
+69
+00:04:01,474 --> 00:04:06,322
+or export it as a JSON file
+so a teammate can import the same design.
+
+70
+00:04:06,667 --> 00:04:10,645
+For this test, I'll keep
+allocation tracing, pool metrics,
+
+71
+00:04:10,645 --> 00:04:14,936
+CPU and memory profiling,
+and the live connection enabled.
+
+72
+00:04:15,667 --> 00:04:17,601
+Choose Generate SDK.
+
+73
+00:04:17,601 --> 00:04:23,509
+You can build for 64-bit Intel
+or AMD systems, or for 64-bit ARM.
+
+74
+00:04:23,875 --> 00:04:28,452
+I'll build for this Linux workstation.
+The download includes the library,
+
+75
+00:04:28,452 --> 00:04:31,995
+headers, source code,
+configuration, and examples.
+
+76
+00:04:32,333 --> 00:04:35,535
+In C, initialize the pool once,
+request a block,
+
+77
+00:04:35,535 --> 00:04:38,384
+check the result,
+and return it when you're finished.
+
+78
+00:04:38,750 --> 00:04:40,988
+If a worker can't wait for a lock,
+
+79
+00:04:40,988 --> 00:04:44,801
+use the try functions
+and handle a busy result explicitly.
+
+80
+00:04:45,167 --> 00:04:49,840
+In C++, pass the Strata memory
+resource to a PMR vector.
+
+81
+00:04:49,840 --> 00:04:52,625
+Reserve space before the processing loop.
+
+82
+00:04:53,000 --> 00:04:55,698
+Ordinary containers
+can still use the heap.
+
+83
+00:04:55,698 --> 00:04:58,560
+Use pool-aware types throughout
+your data structures.
+
+84
+00:04:58,917 --> 00:05:01,001
+For a compatible Linux binary,
+
+85
+00:05:01,001 --> 00:05:05,565
+the optional probe can measure CPU
+and heap activity when you launch it.
+
+86
+00:05:05,917 --> 00:05:10,730
+To see pool statistics as well, link
+the pool library and export its symbols.
+
+87
+00:05:11,458 --> 00:05:15,388
+I've rebuilt the recorder
+with the new library and restarted it.
+
+88
+00:05:15,388 --> 00:05:18,106
+Let's check the same 97 requests.
+
+89
+00:05:18,458 --> 00:05:22,488
+All 97 now fit.
+The peak is about 76 percent,
+
+90
+00:05:22,488 --> 00:05:26,194
+there are 31 blocks left,
+and the miss count is zero.
+
+91
+00:05:26,542 --> 00:05:28,634
+That's the result for this workload.
+
+92
+00:05:28,634 --> 00:05:32,912
+Repeat the test with your busiest input
+before choosing the final size.
+
+93
+00:05:33,667 --> 00:05:38,227
+When you're ready to deploy,
+select Pool only. That removes tracing,
+
+94
+00:05:38,227 --> 00:05:42,085
+the profiling library, and the live
+network service from the new build.
+
+95
+00:05:42,458 --> 00:05:47,635
+The test suite also checks for heap calls.
+Across ten thousand successful C
+
+96
+00:05:47,635 --> 00:05:52,008
+and PMR cycles, all six observed
+counters stayed unchanged.
+
+97
+00:05:52,375 --> 00:05:56,003
+These checks ran on native
+Linux and emulated ARM.
+
+98
+00:05:56,003 --> 00:05:59,407
+Verify timing and device
+behavior on your own board.
+
+99
+00:05:59,750 --> 00:06:02,938
+That's Strata.
+Measure the workload, size the pool,
+
+100
+00:06:02,938 --> 00:06:04,841
+and check the result before you ship.
+
