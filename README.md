@@ -2,6 +2,12 @@
 
 Release 1.0.0 for x86-64 Linux and AArch64 Linux. The demo uses four actual Linux processes with synthetic workloads. It does not require SDR hardware.
 
+## Live receiver example
+
+[Three-minute presentation](examples/live-demo/README.md) · [Manual UI, SDK and C++ setup](examples/live-demo/MANUAL.md) · [AArch64 cross-build and board connection](examples/live-demo/AARCH64.md)
+
+On x86-64 Linux with the prerequisites below, run `python3 examples/live-demo/show.py` and open http://127.0.0.1:3100. Type **b** and press Enter in the terminal. Compare the 4 KiB class across both processes. The eight-slot build drops one of nine frames. The twelve-slot build serves all nine. Type **q** to stop.
+
 ## Videos
 
 | Video | Duration | Supporting files |

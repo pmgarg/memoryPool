@@ -1,0 +1,13 @@
+{
+  "target": "x86_64",
+  "alignment": 64,
+  "history": 64,
+  "trace": true,
+  "pool": true,
+  "cpu": true,
+  "memory": true,
+  "live": true,
+  "bind": "127.0.0.1",
+  "port": 9415,
+  "classes": [[64, 32], [256, 16], [1024, 4], [4096, 8], [16384, 2]]
+}
